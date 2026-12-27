@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Open-Source Resume Builder & Generator</title>
+        <link rel="stylesheet" href="styles.css">
+        <!-- FontAwesome for professional icons -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <!-- html2pdf.js for client-side PDF generation -->
+         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    </head>
+    <body>
+        <!-- Top Navigation Bar -->
+         <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fa-solid fa-file-invoice"></i> <span>OpenResumeGen</span>
+                <span class="badge">Open-Source</span>
+            </div>
+            <div class="nav-actions">
+                <button id="btn-load-sample" class="btn btn-secondary"><i class="fa-solid fa-magic"></i> Load Sample</button>
+                <button id="btn-download-pdf" class="btn btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <div class="app-container">
+            <!-- LEFT SIDE: Responsive Form Editor -->
+            <aside class="editor-panel">
+                <h2><i class="fa-solid fa-pen-to-square"></i> Edit Resume</h2>
+                <p class="editor-subtitle">Fill in your details below. Changes appear instantly.</p>
+
+                <form id="resume-form">
+                    <!-- Personal Info -->
+                    <details open class="form-section">
+                        <summary><i class="fa-solid fa-user"></i>Personal Details</summary>
+                        <div class="form-group">
+                            <label for="input-name">Full Name</label>
+                            <input type="text" id="input-name" placeholder="Keshab Acharya">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-title">Professional Title</label>
+                            <input type="text" id="input-title" placeholder="IT Specialist & Data Scientist">
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="input-phone">Phone</label>
+                                <input type="tel" id="input-phone" placeholder="111-111-1111">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-email" id="input-email" placeholder="email@example.com"></label>
+                            </div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="input-location">Location</label>
+                                <input type="text" id="input-location" placeholder="City, State ZIP-Code">
+                            </div>
+                            <div class="form-group">
+                                <label for="input-linkedin">Linkedin (Optional)</label>
+                                <input type="text" id="input-linkedin" placeholder="linkedin.com/in/username">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-photo">Profile Photo Src or Upload</label>
+                            <input type="file" id="input-photo-upload" accept="image/*" style="margin-bottom: 8px;">
+                            <input type="text" id="input-photo-src" placeholder="paste image src...">
+                        </div>
+                    </details>
+                    <!-- Professional Summary -->
+                    <details class="form-section">
+                        <summary><i class="fa-solid fa-address-card"></i> Professional Summary</summary>
+                        <div class="form-group">
+                            <label for="input-summary">Summary Statement</label>
+                            <textarea id="input-summary" row="4" placeholder="Brief impactful overview of your career..."></textarea>
+                        </div>
+                    </details>
+                    <!-- Certifications -->
+                     <details class="form-section">
+                        <summary><i class="fa-solid fa-award"></i> Certifications & Licences</summary>
+                        <div class="form-group">
+                            <label>Certifications (comma separrated or enter individual lines)</label>
+                            <textarea id="input-certs" rows="4" placeholder="Computer Science, Business, Arts, Accounting, Insurance, Mortgage, Loan, Banking, Health Services or any"></textarea>
+                        </div>
+                     </details>
+
+                     <!-- Technical Skills -->
+                      <details class="form-section">
+                        <summary><i class="fa-solid fa-laptop-code"></i> Skills & Competencies</summary>
+                        <div id="skills-container">
+                            <!-- Dynamic Skills categories will go here -->
+                        </div>
+                        <button type="button" id="btn-add-skill-cat" class="btn btn-small"><i class="fa-solid fa-plus"></i> Add Skill Category</button>
+                      </details>
+                      <!-- Experience -->
+                      <details class="form-section">
+                        <summary><i class="fa-solid fa-briefcase"></i> Professional Experience</summary>
+                        <div id="experience-container">
+                            <!-- Dynamic experience rows go here -->
+                        </div>
+                        <button type="button" id="btn-add-exp" class="btn btn-small"><i class="fa-solid fa-plus"></i> Add Profession</button>
+                      </details>
+
+                      <!-- Education -->
+                      <details class="form-section">
+                        <summary><i class="fa-solid fa-graduation-cap"></i> Education</summary>
+                        <div class="form-group">
+                            <label for="input-edu-title">Degree / Certification Program</label>
+                            <input type="text" id="input-edu-title" placeholder="faculty">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-edu-details"> Details / Coursework</label>
+                            <input type="text" id="input-edu-details" placeholder="Specialized Coursework: Projects, Acheivements, Rewards">
+                        </div>
+                      </details>
+                </form>
+            </aside>
+            <!-- Right Side: Responsive PDF Preview Canvas -->
+            <main class="preview-panel">
+                <div class="preview-controls">
+                    <span><i class="fa-solid fa-eye"></i> 1-Page Resume</span>
+                    <div class="zoom-indicator">
+                        <span id="zoom-value">100%</span> Page Fit
+                    </div>
+                </div>
+
+                <!-- The exact printable letter-size container -->
+                 <div class="resume-canvas-wrapper" id="canvas-wrapper">
+                    <div class="resume-page" id="resume-document">
+                        <!-- Resume Header -->
+                         <header class="resume-header">
+                            <div class="header-photo-container">
+                                <img id="resume-photo" src="" alt="Profile Photo" style="display: none;">
+                                <div id="photo-placeholder" class="photo-placeholder"><i class="fa-solid fa-user"></i></div>
+                            </div>
+                            <div class="header-details">
+                                <h1 id="resume-name">Your Name</h1>
+                                <h2 id="resume-title">Positions to display</h2>
+                                <div class="contact-info" id="resume-contact">
+                                    <!-- Injected via JS -->
+                                </div>
+                            </div>
+                         </header>
+
+                         <!-- Resume Body -->
+                         <div class="resume-content">
+                            <!-- Summary -->
+                            <section class="section" id="sec-summary">
+                                <h3 class="section-title"> PROFESSIONAL SUMMARY</h3>
+                                <p id="resume-summary" class="section-body"></p>
+                            </section>
+
+                            <!-- Certifications -->
+                             <section class="section" id="sec-certs">
+                                <h3 class="section-title">Certifications & LICENSES</h3>
+                                <div class="certs-grid" id="resume-certs">
+                                    <!-- Injected via JS -->
+                                </div>
+                             </section>
+                             <!-- Skills -->
+                             <section class="section" id="sec-skills">
+                                <h3 class="section-title">CORE COMPETENCIES & TECHNICAL SKILLS</h3>
+                                <div class="skills-grid" id="resume-skills">
+                                    <!-- Injected via JS -->
+                                </div>
+                             </section>
+
+                             <!-- Experience -->
+                             <section class="section" id="sec-experience">
+                                <h3 class="section-title">PROFESSIONAL EXPERIENCE</h3>
+                                <div class="experience-list" id="resume-experience">
+                                    <!-- Injected via JS-->
+                                </div>
+                              </section>
+                              <!-- Education -->
+                              <section class="section" id="sec-education">
+                                <h3 class="section-title">EDUCATION</h3>
+                                <div class="edu-item">
+                                    <h4 id="resume-edu-title" class="edu-degree"></h4>
+                                    <p id="resume-edu-details" class="edu-desc"></p>
+                                </div>
+                              </section>
+                         </div>
+                    </div>
+                 </div>
+            </main>
+        </div>
+        <script src="app.js"></script>
+    </body>
+</html>
