@@ -2,11 +2,11 @@
 const sampleData = {
   name: "KESHAB ACHARYA",
   title: "IT Specialist & Data Scientist | Infrastructure, Security & Analytics",
-  phone: "717-364-5354",
-  email: "ACHKESHABARYA52@icloud.com",
-  location: "Harrisburg, PA 17110",
-  linkedin: "linkedin.com/in/keshab-acharya",
-  photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&h=200&q=80", // placeholder or uploaded file
+  phone: "111-111-1111",
+  email: "email@example.com",
+  location: "City State Zip Code",
+  linkedin: "linkedin.com/in/username",
+  photo: "#", // placeholder or uploaded file
   summary: "Dynamic, certified Information Technology and Data Science professional with extensive expertise spanning systems administration, network infrastructure, cybersecurity, and data analytics. Proven track record in project management, leadership, and asset protection across complex IT and financial services environments. Multi-lingual leader skilled in translating complex technical data into actionable business solutions.",
   certs: [
     "CompTIA A+ (IT Support & Hardware/OS Administration)",
